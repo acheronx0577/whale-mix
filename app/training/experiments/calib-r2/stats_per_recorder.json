@@ -1,0 +1,20 @@
+{
+  "per_recorder": {
+    "CCES_1208791071": {
+      "mean": -6.215068788876473,
+      "sd": 3.0181282542902035,
+      "median_of_file_medians": -6.578125
+    },
+    "HYDBBA106": {
+      "mean": -2.54200100496856,
+      "sd": 2.6769607867988467,
+      "median_of_file_medians": -2.0078125
+    },
+    "CINMS18B": {
+      "mean": -8.837174848208955,
+      "sd": 1.821360273932748,
+      "median_of_file_medians": -8.91015625
+    }
+  },
+  "note": "Per-file rows of stats.json (2013 files) are omitted. Regenerate with score_variant.py stats."
+}

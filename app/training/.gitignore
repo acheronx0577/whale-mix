@@ -14,3 +14,13 @@ outputs/
 *.ckpt
 *.wav
 *.flac
+*.npz
+*.npy
+*.spec.f32
+spec-cache/
+teacher-scores/
+human-cache/
+predictions*.json
+human_labels.json
+scores/
+scores_*/

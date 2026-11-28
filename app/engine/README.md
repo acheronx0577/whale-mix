@@ -3,6 +3,52 @@
 Rust inference worker for WhaleMix Acoustic v1. The desktop app starts it with `QProcess` only when
 audio is queued. It never trains and never downloads weights.
 
+## Whale-Mix
+
+Whale-Mix is the later detector: ConvNeXt + BiGRU, 18.27M parameters, trained on 2015-2026 data and
+distilled from MBARI soft scores. The deployment file is fp32 ONNX, 70 MB. It is not in Git. See Releases.
+It is not the light model v1 bundle below. Output is one Blue A probability, not the 11-way light-model vector.
+
+![Whale-Mix sealed-test summary](../../docs/readme/whalemix-summary.png)
+
+| Model | F1 | AP | False alarms / hour |
+|---|---:|---:|---:|
+| Light v1 | 75.18% | 0.7831 | 0.745 |
+| MBARI | 80.70% | 0.8389 | 0.341 |
+| Whale-Mix | 80.54% | 0.8723 | 0.354 |
+
+Sealed test, exact key: 163 files, 527.6 h, 1,537 calls, matched recall. Input `spectrogram`
+`[batch, 1, 52, 100]` after the Light v1 log spectrogram and `(x + 11) / 2.7`. Window 10.156 s, hop 5 s.
+The +7.5 s offset was a training label shift. Default threshold 0.378 (precision 86.3%, recall 75.5%).
+Window ROC-AUC 0.940. AP ±0.005 vs the official sweep.
+
+### Whale-Mix vs MBARI: speed & size
+
+CPU, 4 threads, batch 1. End-to-end is the same 1-hour 400 Hz file.
+
+| | Whale-Mix ONNX fp32 | MBARI ResNet50 (TensorFlow) |
+|---|---:|---:|
+| ms / window | 19.0 | 28.4 |
+| Inference / audio hour | ~14 s | 19.1 s |
+| End-to-end / audio hour | 21.5 s | 35.7 s |
+| Peak RAM | 243 MB | 1.3 GB |
+| Parameters | 18.27 M | 23.59 M |
+| On disk | 70 MB ONNX | 276 MB SavedModel |
+
+The SavedModel includes unused optimizer slots. The published tarball is 242 MB.
+
+GPU, RTX 5090. These are different workloads, not a head-to-head.
+
+| | Whale-Mix | MBARI |
+|---|---|---|
+| Work | 527.6 h sealed audio | 504 h of 2 kHz MARS, end to end |
+| Wall time | 97 s (~19,600× real time) | 571 s (~3,180× real time) |
+
+PyTorch CPU is 32 ms/window and 0.5 GB. The checkpoint is 219.5 MB. fp16 and int8 were slower and less accurate on that CPU. Export notes are in `app/training/export/NOTES.md`.
+
+Per-recorder thresholds span 0.17–0.35. Check the threshold on a few labelled hours of a recorder this
+bundle was not tuned on. A round-1 fine-tune scored 80.14 and is not the default.
+
 **Status (2026-11-26): light model v1 bundle.** The first trained bundle (Pilot 12, seed 14141, model SHA-256
 `5d90c70b…728b`, 16.1 MB fp32 ONNX, dynamic batch) is distributed outside Git as a release asset. Install it
 as `<app>/models/acoustic-v1/` or point `WHALEMIX_MODEL_BUNDLE` at it. At its fixed Blue A threshold 0.897 it
@@ -11,7 +57,7 @@ reviewed background); recorders it was not trained on are weaker. Its `qualifica
 full metrics and disclosures. The fixture timings and tests below still use an untrained fixture bundle; they
 check plumbing, not detection quality.
 
-Measured with the light model v1 bundle on a box CPU (8 vCPU, `--threads 2 --batch 8`): 10,000 real Dryad WAVs
+Measured with the light model v1 bundle on CPU (8 vCPU, `--threads 2 --batch 8`): 10,000 real Dryad WAVs
 (479.5 h of audio, 335,450 windows) in 888 s, 1,944× real time, 0 file errors, peak worker RSS 120 MB.
 
 ## Command

@@ -1,0 +1,8 @@
+{"model": "whalemix_12y_fp32.onnx", "batch": 1, "windows": 64, "sec": 1.217, "win_per_s": 52.6, "ms_per_call": 19.01, "peak_rss_mb": 243.0}
+{"model": "whalemix_12y_fp32.onnx", "batch": 64, "windows": 512, "sec": 8.599, "win_per_s": 59.5, "ms_per_call": 1074.87, "peak_rss_mb": 1649.0}
+{"model": "whalemix_12y_fp16.onnx", "batch": 1, "windows": 64, "sec": 1.532, "win_per_s": 41.8, "ms_per_call": 23.94, "peak_rss_mb": 278.0}
+{"model": "whalemix_12y_fp16.onnx", "batch": 64, "windows": 512, "sec": 13.383, "win_per_s": 38.3, "ms_per_call": 1672.92, "peak_rss_mb": 2235.0}
+{"model": "whalemix_12y_int8_qint8.onnx", "batch": 1, "windows": 64, "sec": 10.659, "win_per_s": 6.0, "ms_per_call": 166.54, "peak_rss_mb": 144.0}
+{"model": "whalemix_12y_int8_qint8.onnx", "batch": 64, "windows": 512, "sec": 88.876, "win_per_s": 5.8, "ms_per_call": 11109.51, "peak_rss_mb": 1546.0}
+{"model": "whalemix_12y_int8_quint8.onnx", "batch": 1, "windows": 64, "sec": 3.284, "win_per_s": 19.5, "ms_per_call": 51.31, "peak_rss_mb": 142.0}
+{"model": "whalemix_12y_int8_quint8.onnx", "batch": 64, "windows": 512, "sec": 30.604, "win_per_s": 16.7, "ms_per_call": 3825.47, "peak_rss_mb": 1546.0}

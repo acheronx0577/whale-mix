@@ -23,3 +23,14 @@ bundle-light-*/
 !samples/audio/*.wav
 .env
 .env.*
+# Feature caches, teacher scores, prediction dumps, and generated label inventories.
+*.npz
+*.npy
+*.spec.f32
+spec-cache/
+teacher-scores/
+human-cache/
+predictions*.json
+human_labels.json
+scores/
+scores_*/
