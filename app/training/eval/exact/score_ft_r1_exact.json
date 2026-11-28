@@ -1,0 +1,39 @@
+{
+ "average_precision_mt1024": 0.8716291991617239,
+ "sweep_secs": 16.9,
+ "at_0.897": {
+  "threshold": 0.897,
+  "tp": 726,
+  "fp": 31,
+  "fn": 811,
+  "precision": 0.9590488771466315,
+  "recall": 0.47234873129473,
+  "f1": 0.6329555361813426,
+  "fa_per_h": 0.05932621288732367,
+  "unreviewed_detections": 1,
+  "reviewed_hours_from_metrics": 522.5346181944444,
+  "source": "label_metrics at exact threshold"
+ },
+ "matched_recall": {
+  "threshold": 0.5338835716247559,
+  "tp": 1160,
+  "fp": 198,
+  "fn": 377,
+  "precision": 0.8541973490427098,
+  "recall": 0.7547169811320755,
+  "f1": 0.8013816925734025,
+  "fa_per_h": 0.3789222629577447,
+  "source": "ap-sweep-v2 max_thresholds=1024"
+ },
+ "best_f1_descriptive": {
+  "threshold": 0.39606815576553345,
+  "tp": 1278,
+  "fp": 334,
+  "fn": 259,
+  "precision": 0.792803970223325,
+  "recall": 0.8314899154196487,
+  "f1": 0.8116862496030485,
+  "fa_per_h": 0.639192100140842,
+  "source": "ap-sweep-v2 max_thresholds=1024"
+ }
+}
