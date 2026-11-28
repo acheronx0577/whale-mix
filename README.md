@@ -19,6 +19,28 @@ The README on `main` still opens as a lab note: the question, the mix rule, the 
 - **C++ desktop app, v0.3.0.** Whale Mix is a C++20 / Qt 6 app: a Windows installer, a portable zip, a universal macOS disk image, and standalone `whale-mix.exe` and `whale-mix-cli.exe` builds. The builds are unsigned. A row that already contains `laya_choice` and `laya_probability` uses the mix rule; a row without those columns keeps Blue A's label.
 - **Headless CLI.** `whale-mix-cli --scores path/to/candidate-scores.csv --out out/mix` writes the same export without a window.
 
+## Whale-Mix detector
+
+Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, trained on 2015-2026 data and distilled from MBARI soft scores. It is separate from the Blue A + Laya mix rule below. The weights are not in Git. See Releases.
+
+![Whale-Mix sealed-test summary](docs/readme/whalemix-summary.png)
+
+Sealed test, exact reviewed-span key: 163 files, 527.6 h, 1,537 calls. Matched recall means the highest threshold whose recall is at least Light v1's 75.47%.
+
+| Model | F1 | AP | False alarms / hour |
+|---|---:|---:|---:|
+| Light v1 | 75.18% | 0.7831 | 0.745 |
+| MBARI | 80.70% | 0.8389 | 0.341 |
+| Whale-Mix | 80.54% | 0.8723 | 0.354 |
+
+Whale-Mix is 18.27M parameters. Input is a 52×100 log spectrogram (10.156 s, hop 5 s), normalized `(x + 11) / 2.7`. Training used a +7.5 s label offset. The default threshold is 0.378 (precision 86.3%, recall 75.5%). Window ROC-AUC is 0.940. Average precision is within ±0.005 of the official sweep.
+
+ONNX fp32 is 70 MB: 19 ms/window on CPU with 4 threads, about 14 s per audio hour, 243 MB peak RAM. PyTorch on CPU is 32 ms/window and 0.5 GB. An RTX 5090 scored the 527.6 h sealed set in 97 s. The checkpoint is 219.5 MB.
+
+A round-1 fine-tune on human labels did not help (F1 80.14). Per-recorder thresholds on held-out recorders span 0.17–0.35, so check the threshold on a few labelled hours of a new recorder before locking it.
+
+Training, the exact key, the ONNX export, and those two studies live under `app/training`.
+
 ## Method
 
 The question the project is recording toward is: does the call score change when the 63 Hz level is higher? That level is MBARI's stand-in for low-frequency noise. A whale-call harmonic or the recorder can raise it, so a high number does not by itself prove a ship was present.

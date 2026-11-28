@@ -1,11 +1,54 @@
-# WhaleMix Acoustic v1 training package
+# WhaleMix training
 
-Development-side code for the WhaleMix Acoustic v1 detector. The desktop app never imports it,
-never trains, and never runs Laya. It only consumes an exported, selected model bundle.
+Development-side code. The desktop app never imports it, never trains, and never runs Laya. It only
+consumes an exported model bundle. Weights stay out of Git. See Releases.
 
-**Status (2026-11-25): untrained.** No optimizer update has run and no trained weights exist.
-The tests use short synthetic tones (purpose-built fixtures) to check interfaces and input contracts.
-They say nothing about detection accuracy.
+## Whale-Mix
+
+Whale-Mix is the ConvNeXt + BiGRU detector in `whale_mix/`, distilled from MBARI soft scores and
+trained on 2015-2026 data (1,138 files, 17.09 M training windows). It is not the EfficientNet
+package below.
+
+![Whale-Mix sealed-test summary](../../docs/readme/whalemix-summary.png)
+
+Sealed test, exact reviewed-span key (163 files, 527.6 h, 1,537 calls), matched to Light v1's recall:
+
+| Model | F1 | AP | False alarms / hour |
+|---|---:|---:|---:|
+| Light v1 | 75.18% | 0.7831 | 0.745 |
+| MBARI | 80.70% | 0.8389 | 0.341 |
+| Whale-Mix | 80.54% | 0.8723 | 0.354 |
+
+18.27M parameters. Input 52×100 log spectrogram, 10.156 s windows, 5 s hop, norm `(x + 11) / 2.7`,
++7.5 s label offset during training. Default threshold 0.378 (precision 86.3%, recall 75.5%).
+Window ROC-AUC 0.940. AP is ±0.005 against the official sweep. Checkpoint sha256
+`106b3567e974f673fee0d351c75d07604ec97b8aa44bd626b6460f829c804602` (219.5 MB).
+
+ONNX fp32 is 70 MB. CPU, 4 threads: 19 ms/window, about 14 s per audio hour, 243 MB peak RAM.
+PyTorch CPU: 32 ms/window, 0.5 GB. RTX 5090: 527.6 h in 97 s.
+
+Round-1 fine-tune (`experiments/finetune-r1`) scored 80.14 and is not the keeper. Per-recorder
+thresholds span 0.17–0.35 (`experiments/calib-r2`); check a new recorder on a few labelled hours.
+The lab record is `whale_mix/PROGRESS.md` and `whale_mix/FINAL.md`.
+
+```text
+python app/training/whale_mix/download_mars_year.py --year 2015 --dest /path/to/wavs
+python app/training/whale_mix/pipeline12y.py --root /path/to/work --tsv listing.tsv \
+    --sealed-names sealed.txt --bundle /path/to/light-v1-bundle --teacher-script /path/to/score_teachers.py
+python app/training/whale_mix/train_v4.py --wav-dir ... --teacher-dir ... --out-dir ... \
+    --bundle ... --sealed-names ...
+```
+
+`WHALEMIX_TRAINING_SRC` defaults to `app/training`. Raw audio, spec caches, teacher scores, prediction
+dumps, and `*.pt` / `*.onnx` stay untracked.
+
+The exact key and sealed scorer are `eval/exact/` and `eval/sealed/`. ONNX export is `export/`.
+
+## Acoustic v1 package
+
+`whalemix_training` is the Acoustic v1 trainer (EfficientNet-B0, Light model v1). Light model v1 is
+the earlier qualified bundle described in `app/engine/README.md`. The tests use short synthetic tones
+to check interfaces. They say nothing about Whale-Mix accuracy.
 
 ## Install (isolated environment)
 
@@ -16,7 +59,7 @@ pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 torch
 pip install -e "app/training[model,dev]"
 ```
 
-Exact versions verified on the build box are in `requirements-lock.txt`.
+Exact versions verified for this package are in `requirements-lock.txt`.
 
 ## Entry point
 
@@ -82,6 +125,9 @@ Exit codes: `0` success, `1` a check or gate failed, `2` invalid configuration o
 cd app/training
 ruff check . ; ruff format --check . ; mypy whalemix_training ; pytest -q
 ```
+
+`ruff` and `mypy` cover `whalemix_training`. The Whale-Mix research scripts (`whale_mix`, `eval`,
+`export`, `experiments`) are excluded from that gate.
 
 ## Credits and citations
 
