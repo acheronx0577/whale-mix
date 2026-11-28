@@ -22,9 +22,29 @@ Sealed test, exact key: 163 files, 527.6 h, 1,537 calls, matched recall. Input `
 The +7.5 s offset was a training label shift. Default threshold 0.378 (precision 86.3%, recall 75.5%).
 Window ROC-AUC 0.940. AP ±0.005 vs the official sweep.
 
-CPU, ONNX Runtime, 4 threads, batch 1: 19 ms/window, about 14 s per audio hour, 243 MB peak RAM.
-PyTorch CPU: 32 ms/window, 0.5 GB. RTX 5090: the 527.6 h sealed set in 97 s. Checkpoint 219.5 MB.
-fp16 and int8 were slower and less accurate on that CPU. Export notes are in `app/training/export/NOTES.md`.
+### Whale-Mix vs MBARI: speed & size
+
+CPU, 4 threads, batch 1. End-to-end is the same 1-hour 400 Hz file.
+
+| | Whale-Mix ONNX fp32 | MBARI ResNet50 (TensorFlow) |
+|---|---:|---:|
+| ms / window | 19.0 | 28.4 |
+| Inference / audio hour | ~14 s | 19.1 s |
+| End-to-end / audio hour | 21.5 s | 35.7 s |
+| Peak RAM | 243 MB | 1.3 GB |
+| Parameters | 18.27 M | 23.59 M |
+| On disk | 70 MB ONNX | 276 MB SavedModel |
+
+The SavedModel includes unused optimizer slots. The published tarball is 242 MB.
+
+GPU, RTX 5090. These are different workloads, not a head-to-head.
+
+| | Whale-Mix | MBARI |
+|---|---|---|
+| Work | 527.6 h sealed audio | 504 h of 2 kHz MARS, end to end |
+| Wall time | 97 s (~19,600× real time) | 571 s (~3,180× real time) |
+
+PyTorch CPU is 32 ms/window and 0.5 GB. The checkpoint is 219.5 MB. fp16 and int8 were slower and less accurate on that CPU. Export notes are in `app/training/export/NOTES.md`.
 
 Per-recorder thresholds span 0.17–0.35. Check the threshold on a few labelled hours of a recorder this
 bundle was not tuned on. A round-1 fine-tune scored 80.14 and is not the default.
