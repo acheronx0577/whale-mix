@@ -1,0 +1,20 @@
+{
+  "source": "Dryad doi:10.5061/dryad.x0k6djj2d training zip (Raven tables)",
+  "note": "The per-file index is human_labels.json from inventory_dryad.py. It is not committed: it is over 1 MB and its path fields are local audio paths.",
+  "files": 3708,
+  "blue_a_events": 842,
+  "recorders": {
+    "CCES_1208791071": 3465,
+    "HYDBBA106": 241,
+    "CINMS18B": 2
+  },
+  "excluded": {
+    "sealed_recorder_within_buffer_days": 138,
+    "fin_only_or_wake_folder": 6
+  },
+  "finetune_split": {
+    "train_events": 626,
+    "val_events": 216,
+    "val_rule": "CCES UTC day % 4 == 0, plus one OOI day and one DCLDE file"
+  }
+}

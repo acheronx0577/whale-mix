@@ -1,0 +1,15 @@
+CCES_1208791071: files 1754 A-calls 304 reviewed_h 57.7  best-F1 thr 0.3980  thr@R>=75.5% 0.2692 (logit -1.00)
+HYDBBA106: files 241 A-calls 146 reviewed_h 19.7  best-F1 thr 0.1760  thr@R>=75.5% 0.1698 (logit -1.59)
+CINMS18B: files 2 A-calls 45 reviewed_h 9.1  best-F1 thr 0.1503  thr@R>=75.5% 0.2202 (logit -1.26)
+
+LORO (calibrate on the other recorders, evaluate on held-out recorder; event-level, reviewed-span key)
+pooled_bestF1        [CCES_ thr 0.176 R 80 P 81 F1 80 FA/h 0.97]  [HYDBB thr 0.263 R 29 P 91 F1 45 FA/h 0.20]  [CINMS thr 0.176 R 78 P 83 F1 80 FA/h 0.77]  | meanR 62.3 MAE(R-75.5) 17.5 meanF1 68.5
+pooled_R75           [CCES_ thr 0.172 R 80 P 80 F1 80 FA/h 1.04]  [HYDBB thr 0.255 R 32 P 92 F1 48 FA/h 0.20]  [CINMS thr 0.179 R 78 P 83 F1 80 FA/h 0.77]  | meanR 63.3 MAE(R-75.5) 16.7 meanF1 69.4
+macro_mean_R75       [CCES_ thr 0.194 R 78 P 83 F1 81 FA/h 0.85]  [HYDBB thr 0.244 R 34 P 88 F1 49 FA/h 0.36]  [CINMS thr 0.215 R 76 P 85 F1 80 FA/h 0.66]  | meanR 62.5 MAE(R-75.5) 14.9 meanF1 69.7
+macro_min_R75        [CCES_ thr 0.170 R 80 P 80 F1 80 FA/h 1.04]  [HYDBB thr 0.220 R 45 P 77 F1 57 FA/h 1.02]  [CINMS thr 0.170 R 78 P 83 F1 80 FA/h 0.77]  | meanR 67.5 MAE(R-75.5) 12.2 meanF1 72.4
+macro_mean_bestF1    [CCES_ thr 0.163 R 79 P 79 F1 79 FA/h 1.13]  [HYDBB thr 0.255 R 32 P 92 F1 48 FA/h 0.20]  [CINMS thr 0.273 R 67 P 86 F1 75 FA/h 0.55]  | meanR 59.2 MAE(R-75.5) 18.4 meanF1 67.1
+oracle per-recorder thr@75%: [CCES_ thr 0.269 R 76 P 88 F1 81 FA/h 0.54]  [HYDBB thr 0.170 R 76 P 55 F1 64 FA/h 4.62]  [CINMS thr 0.220 R 76 P 85 F1 80 FA/h 0.66]
+fixed thresholds on each recorder:
+  @0.378 [CCES_ R 73 P 92 FA/h 0.33]  [HYDBB R 8 P 85 FA/h 0.10]  [CINMS R 62 P 93 FA/h 0.22]
+  @0.300 [CCES_ R 74 P 89 FA/h 0.50]  [HYDBB R 17 P 89 FA/h 0.15]  [CINMS R 64 P 91 FA/h 0.33]
+  @0.200 [CCES_ R 78 P 84 FA/h 0.81]  [HYDBB R 49 P 64 FA/h 2.08]  [CINMS R 76 P 85 FA/h 0.66]
