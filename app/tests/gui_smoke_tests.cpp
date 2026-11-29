@@ -315,8 +315,8 @@ TEST(GuiRedesignTest, UnifiedTableDropsBafAndLayaColumnsAndPadsReason) {
     EXPECT_EQ(titles, QStringList({"WAV FILE / WINDOW", "TIME", "TIMELINE", "PEAK", "REASON", "LABEL"}));
     EXPECT_FALSE(titles.contains("BAF"));
     EXPECT_FALSE(titles.contains("LAYA"));
-    EXPECT_EQ(t.reason_display(0).toStdString(), "Blue whale A-call (\u2265 89.7%)");
-    EXPECT_EQ(t.reason_display(1).toStdString(), "Below threshold (< 89.7%)");
+    EXPECT_EQ(t.reason_display(0).toStdString(), "Blue whale A-call (\u2265 37.8%)");
+    EXPECT_EQ(t.reason_display(1).toStdString(), "Below threshold (< 37.8%)");
     EXPECT_EQ(t.group_count(), 1);
     // TIMELINE never overlaps or touches PEAK; LABEL sits on a stable right edge with a gutter.
     EXPECT_LE(t.column_left(2) + t.column_span(2), t.column_left(3));
