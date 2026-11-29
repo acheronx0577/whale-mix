@@ -235,7 +235,7 @@ void MainWindow::set_unified_mode(bool unified) {
     center_panel_->sync_mode();
     sidebar_->set_unified_model(unified, thr);
     detail_panel_->set_threshold(thr);
-    status_bar_->set_version_text(unified ? QString::fromUtf8("v0.2 \xc2\xb7 WHALEMIX LIGHT")
+    status_bar_->set_version_text(unified ? QString::fromUtf8("v0.2 \xc2\xb7 WHALE-MIX")
                                           : QString::fromUtf8("v0.2 \xc2\xb7 BLUE A + LAYA"));
 }
 

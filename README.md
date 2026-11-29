@@ -21,7 +21,7 @@ The README on `main` still opens as a lab note: the question, the mix rule, the 
 
 ## Whale-Mix detector
 
-Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, trained on 2015-2026 data and distilled from MBARI soft scores. It is separate from the Blue A + Laya mix rule below. The weights are not in Git. See Releases.
+Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, trained on 2015-2026 data and distilled from MBARI soft scores. It is separate from the Blue A + Laya mix rule below. The desktop inference worker runs Whale-Mix, not Light v1. Weights stay out of Git. From the repo root, `python app/engine/scripts/fetch_whale_mix.py` checks `whalemix_fp32.onnx` against the `v1.0-whale-mix` release SHA-256 and writes `models/whale-mix/`. The app reads that directory, or `WHALEMIX_MODEL_BUNDLE`. See `docs/local-model-wiring.md`.
 
 ![Whale-Mix sealed-test summary](docs/readme/whalemix-summary.png)
 
@@ -29,7 +29,7 @@ Sealed test, exact reviewed-span key: 163 files, 527.6 h, 1,537 calls. Matched r
 
 | Model | F1 | AP | False alarms / hour |
 |---|---:|---:|---:|
-| Light v1 | 75.18% | 0.7831 | 0.745 |
+| Light v1 (retired baseline) | 75.18% | 0.7831 | 0.745 |
 | MBARI | 80.70% | 0.8389 | 0.341 |
 | Whale-Mix | 80.54% | 0.8723 | 0.354 |
 

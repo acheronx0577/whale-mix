@@ -12,9 +12,9 @@
 
 namespace whalemix::gui::display {
 
-inline constexpr double kDefaultBlueAThreshold = 0.897;
+inline constexpr double kDefaultBlueAThreshold = 0.378;
 
-// Engine rows come from the unified WhaleMix light model (one Blue A score, no baf / Laya columns).
+// Engine rows come from Whale-Mix (one Blue A score, no baf / Laya columns).
 inline bool is_unified_row(const Row& r) { return !r.audio_path.empty(); }
 
 inline bool parse_score(const std::string& s, double* out) {
@@ -148,7 +148,7 @@ inline QString why_long(const Row& r, double threshold) {
 
 inline QString decided_by(const Row& r) {
     if (r.mix_reason == "manual") return "Decided by: you (manual label)";
-    return "Decided by: WhaleMix Light (automatic)";
+    return "Decided by: Whale-Mix (automatic)";
 }
 
 inline QString thousands(qint64 n) { return QLocale(QLocale::English).toString(n); }

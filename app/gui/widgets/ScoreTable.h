@@ -35,7 +35,7 @@ public:
     void select_first();
     void select_last();
 
-    // Unified WhaleMix light model (engine runs): grouped WAV rows + 10s windows.
+    // Whale-Mix engine runs: grouped WAV rows + 10s windows.
     // Legacy Blue A + Laya CSVs keep the original seven columns. Detected from the first row.
     void set_unified_mode(bool unified);
     void set_threshold(double t) { threshold_ = t; viewport()->update(); }
@@ -105,7 +105,7 @@ private:
     static CachedRow make_cached_row(const Row& r);
     void detect_mode();
     bool unified_ = false;
-    double threshold_ = 0.897;
+    double threshold_ = 0.378;
     std::vector<CachedRow> cached_rows_;
     void update_elided_cache();
     void update_elided_cache(size_t from);

@@ -32,7 +32,7 @@ void StatusBar::paintEvent(QPaintEvent* /*event*/) {
     p.setPen(QPen(theme::kLine, 1.0));
     p.drawLine(0, 0, width(), 0);
 
-    // Right version text: "v0.2 · BLUE A + LAYA" or "v0.2 · WHALEMIX LIGHT" (mono 11px, .1em, slate)
+    // Right version text: "v0.2 · BLUE A + LAYA" or "v0.2 · WHALE-MIX" (mono 11px, .1em, slate)
     QFont ver_font = fonts::mono(11, 450, 0.1);
     p.setFont(ver_font);
     p.setPen(theme::kSlate);

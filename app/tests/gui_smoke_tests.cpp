@@ -514,6 +514,7 @@ TEST(GuiRedesignTest, WavFilesAndTenSecondWindowsLabels) {
 
 TEST(GuiRedesignTest, SignalReasonsAndInspectorIsWhite) {
     using whalemix::gui::display::signal_reason;
+    EXPECT_DOUBLE_EQ(whalemix::gui::display::kDefaultBlueAThreshold, 0.378);
     whalemix::Row silent;
     silent.mix_label = silent.auto_label = "not-call";
     silent.bat = "0.012";

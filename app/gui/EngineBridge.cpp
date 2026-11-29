@@ -70,7 +70,7 @@ EngineBridge::~EngineBridge() {
 QString EngineBridge::discover_bundle_dir() {
     const QString env = qEnvironmentVariable("WHALEMIX_MODEL_BUNDLE");
     if (!env.isEmpty()) return env;
-    return QDir(QCoreApplication::applicationDirPath()).filePath("models/acoustic-v1");
+    return QDir(QCoreApplication::applicationDirPath()).filePath("models/whale-mix");
 }
 
 QString EngineBridge::discover_engine_path() {

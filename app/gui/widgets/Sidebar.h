@@ -18,7 +18,7 @@ public:
     void set_source_info(const QString& file_name, int num_sounds, int num_pictures);
     void set_has_manual(bool has_manual);
 
-    // Unified WhaleMix light model: plain-English "what it detects" instead of the Laya legend.
+    // Whale-Mix: plain-English "what it detects" instead of the Laya legend.
     void set_unified_model(bool unified, double threshold);
     bool unified_model() const { return unified_; }
 
@@ -73,7 +73,7 @@ private:
     int source_top() const;
 
     bool unified_ = false;
-    double threshold_ = 0.897;
+    double threshold_ = 0.378;
     int files_done_ = 0;
     int files_total_ = 0;
     double eta_s_ = -1.0;

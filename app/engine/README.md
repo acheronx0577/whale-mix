@@ -1,25 +1,33 @@
 # whale-mix-engine
 
-Rust inference worker for WhaleMix Acoustic v1. The desktop app starts it with `QProcess` only when
-audio is queued. It never trains and never downloads weights.
+Rust inference worker for Whale-Mix. The desktop app starts it with `QProcess` only when
+audio is queued. It never trains and never downloads weights. Install the weights with
+`python app/engine/scripts/fetch_whale_mix.py`, which checks the SHA-256 on GitHub release
+`v1.0-whale-mix` and writes `models/whale-mix/`.
 
 ## Whale-Mix
 
-Whale-Mix is the later detector: ConvNeXt + BiGRU, 18.27M parameters, trained on 2015-2026 data and
-distilled from MBARI soft scores. The deployment file is fp32 ONNX, 70 MB. It is not in Git. See Releases.
-It is not the light model v1 bundle below. Output is one Blue A probability, not the 11-way light-model vector.
+Whale-Mix is the detector this worker runs: ConvNeXt + BiGRU, 18.27M parameters, trained on
+2015-2026 data and distilled from MBARI soft scores. The deployment file is fp32 ONNX,
+73,183,775 bytes, SHA-256 `5898d6671e29a3d50c2e03c9664371a26e6f1e702ff77e440ba569becea1277b`.
+It is not in Git. Output is one Blue A probability.
+
+Light v1 is retired and is not loaded. The table is the sealed comparison that set this
+threshold. It is not a second model in the app.
 
 ![Whale-Mix sealed-test summary](../../docs/readme/whalemix-summary.png)
 
 | Model | F1 | AP | False alarms / hour |
 |---|---:|---:|---:|
-| Light v1 | 75.18% | 0.7831 | 0.745 |
+| Light v1 (retired baseline) | 75.18% | 0.7831 | 0.745 |
 | MBARI | 80.70% | 0.8389 | 0.341 |
 | Whale-Mix | 80.54% | 0.8723 | 0.354 |
 
 Sealed test, exact key: 163 files, 527.6 h, 1,537 calls, matched recall. Input `spectrogram`
-`[batch, 1, 52, 100]` after the Light v1 log spectrogram and `(x + 11) / 2.7`. Window 10.156 s, hop 5 s.
-The +7.5 s offset was a training label shift. Default threshold 0.378 (precision 86.3%, recall 75.5%).
+`[batch, 1, 52, 100]` after a log spectrogram (4000 Hz, periodic Hann, `n_fft` 1024, hop 400,
+bins 0–200 Hz) and `(x + 11) / 2.7`. Window 10.156 s, hop 5 s.
+The +7.5 s offset was a training label shift and is not applied at inference. Default threshold
+0.378 (precision 86.3%, recall 75.5%).
 Window ROC-AUC 0.940. AP ±0.005 vs the official sweep.
 
 ### Whale-Mix vs MBARI: speed & size
@@ -49,16 +57,16 @@ PyTorch CPU is 32 ms/window and 0.5 GB. The checkpoint is 219.5 MB. fp16 and int
 Per-recorder thresholds span 0.17–0.35. Check the threshold on a few labelled hours of a recorder this
 bundle was not tuned on. A round-1 fine-tune scored 80.14 and is not the default.
 
-**Status (2026-11-26): light model v1 bundle.** The first trained bundle (Pilot 12, seed 14141, model SHA-256
-`5d90c70b…728b`, 16.1 MB fp32 ONNX, dynamic batch) is distributed outside Git as a release asset. Install it
-as `<app>/models/acoustic-v1/` or point `WHALEMIX_MODEL_BUNDLE` at it. At its fixed Blue A threshold 0.897 it
-scored recall 0.825 at 0.76 false alarms/h on the sealed MB01 test (Oct 7–27 2020, 1,272 calls, 494 h
-reviewed background); recorders it was not trained on are weaker. Its `qualification-evidence.json` lists the
-full metrics and disclosures. The fixture timings and tests below still use an untrained fixture bundle; they
-check plumbing, not detection quality.
+**Status: Whale-Mix is the model this worker runs.** `python app/engine/scripts/fetch_whale_mix.py`
+writes `<repo>/models/whale-mix/`. The desktop app reads `<app>/models/whale-mix/`, or
+`WHALEMIX_MODEL_BUNDLE`. `whale-mix-engine --check-bundle --model-bundle <dir>` prints `model_ready`
+after the model SHA-256 matches `bundle.json`. The decision threshold in that bundle is 0.378.
 
-Measured with the light model v1 bundle on CPU (8 vCPU, `--threads 2 --batch 8`): 10,000 real Dryad WAVs
-(479.5 h of audio, 335,450 windows) in 888 s, 1,944× real time, 0 file errors, peak worker RSS 120 MB.
+Light v1 (SHA-256 `5d90c70b…728b`, threshold 0.897) is retired. The app does not look in
+`models/acoustic-v1/` and does not load that file. A timing taken on that retired bundle
+(10,000 Dryad WAVs, 888 s) is not a Whale-Mix measurement. Whale-Mix CPU timing is the table above.
+The fixture timings and tests below still use an untrained fixture bundle; they check plumbing,
+not detection quality.
 
 ## Command
 
