@@ -584,7 +584,7 @@ void DetailPanel::paintEvent(QPaintEvent* /*event*/) {
     int delta = scores_start_y() - 292;
 
     if (unified_mode()) {
-        // 4. MODEL CONFIDENCE: one bar for the unified light model (no baf / Laya rows)
+        // 4. MODEL CONFIDENCE: one bar for Whale-Mix (no baf / Laya rows)
         Eyebrow::paint(&p, QRect(24, 292 + delta, 332, 14), "MODEL CONFIDENCE");
         const int bat_y = 314 + delta;
         QFont name_font = fonts::body(14);

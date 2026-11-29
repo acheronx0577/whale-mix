@@ -90,7 +90,7 @@ private:
     bool scrubbing_ = false;
     bool hovered_close_ = false;
     bool pressed_close_ = false;
-    double threshold_ = 0.897;
+    double threshold_ = 0.378;
     int why_top() const;
 };
 

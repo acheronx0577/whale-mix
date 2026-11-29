@@ -1,7 +1,8 @@
 # WhaleMix training
 
-Development-side code. The desktop app never imports it, never trains, and never runs Laya. It only
-consumes an exported model bundle. Weights stay out of Git. See Releases.
+Development-side code. The desktop app never imports it, never trains, and never runs Laya. It runs
+the Whale-Mix bundle installed by `app/engine/scripts/fetch_whale_mix.py`. Weights stay out of Git.
+See release `v1.0-whale-mix`.
 
 ## Whale-Mix
 
@@ -46,9 +47,10 @@ The exact key and sealed scorer are `eval/exact/` and `eval/sealed/`. ONNX expor
 
 ## Acoustic v1 package
 
-`whalemix_training` is the Acoustic v1 trainer (EfficientNet-B0, Light model v1). Light model v1 is
-the earlier qualified bundle described in `app/engine/README.md`. The tests use short synthetic tones
-to check interfaces. They say nothing about Whale-Mix accuracy.
+`whalemix_training` is the Acoustic v1 trainer (EfficientNet-B0). Light v1 is the earlier bundle
+from that trainer. It is retired: the desktop app does not load it. The app runs the Whale-Mix
+bundle described in `app/engine/README.md`. The tests use short synthetic tones to check interfaces.
+They say nothing about Whale-Mix accuracy.
 
 ## Install (isolated environment)
 

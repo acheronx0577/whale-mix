@@ -8,20 +8,20 @@ It is not an official MBARI project or endorsement.
 
 [Live site](https://blue-whale-call-detection-under-oce.vercel.app) · [Source](https://github.com/acheronx0577/whale-mix) · [Desktop App](https://blue-whale-call-detection-under-oce.vercel.app/desktop)
 
-<img src="docs/readme/badge-live.svg" alt="Live: Whale Mix site"> <img src="docs/readme/badge-release.svg" alt="Release: v0.3.0"> <img src="docs/readme/badge-desktop.svg" alt="Desktop: C++20 / Qt 6"> <img src="docs/readme/badge-next.svg" alt="Site: Next.js 16">
+<img src="docs/readme/badge-live.svg" alt="Live: Whale Mix site"> <img src="docs/readme/badge-release.svg" alt="Release: v0.4.0"> <img src="docs/readme/badge-desktop.svg" alt="Desktop: C++20 / Qt 6"> <img src="docs/readme/badge-next.svg" alt="Site: Next.js 16">
 
 ## What's new
 
 The README on `main` still opens as a lab note: the question, the mix rule, the Python commands, and the 2026-10-13 score record. Since then the project has shipped a public site and a packaged desktop app, all present on `main`:
 
 - **Site.** A Next.js 16 marketing site at [blue-whale-call-detection-under-oce.vercel.app](https://blue-whale-call-detection-under-oce.vercel.app), with an interactive Whale Mix window on Home, pages for How it Works, About the Project, Data & Credits, Notes, and Get the Code, and a right-edge badge that links to this repository.
-- **Desktop App page.** [`/desktop`](https://blue-whale-call-detection-under-oce.vercel.app/desktop) lists the v0.3.0 packages, first-launch steps, and a live demo of the window.
-- **C++ desktop app, v0.3.0.** Whale Mix is a C++20 / Qt 6 app: a Windows installer, a portable zip, a universal macOS disk image, and standalone `whale-mix.exe` and `whale-mix-cli.exe` builds. The builds are unsigned. A row that already contains `laya_choice` and `laya_probability` uses the mix rule; a row without those columns keeps Blue A's label.
+- **Desktop App page.** [`/desktop`](https://blue-whale-call-detection-under-oce.vercel.app/desktop) lists the Whale Mix 0.4.0 packages. Those packages include the Whale-Mix weights. The page also links the weight file that is already on release `v1.0-whale-mix`.
+- **C++ desktop app, v0.4.0.** Whale Mix is a C++20 / Qt 6 app. The desktop workflow builds a Windows installer, a portable zip, and a universal macOS disk image, and puts `whale-mix-engine` plus `models/whale-mix` next to the app. The builds are unsigned. Light v1 is not included.
 - **Headless CLI.** `whale-mix-cli --scores path/to/candidate-scores.csv --out out/mix` writes the same export without a window.
 
 ## Whale-Mix detector
 
-Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, trained on 2015-2026 data and distilled from MBARI soft scores. It is separate from the Blue A + Laya mix rule below. The weights are not in Git. See Releases.
+Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, trained on 2015-2026 data and distilled from MBARI soft scores. It is separate from the Blue A + Laya mix rule below. The desktop inference worker runs Whale-Mix, not Light v1. Weights stay out of Git. From the repo root, `python app/engine/scripts/fetch_whale_mix.py` checks `whalemix_fp32.onnx` against the `v1.0-whale-mix` release SHA-256 and writes `models/whale-mix/`. The app reads that directory, or `WHALEMIX_MODEL_BUNDLE`. See `docs/local-model-wiring.md`.
 
 ![Whale-Mix sealed-test summary](docs/readme/whalemix-summary.png)
 
@@ -29,7 +29,7 @@ Sealed test, exact reviewed-span key: 163 files, 527.6 h, 1,537 calls. Matched r
 
 | Model | F1 | AP | False alarms / hour |
 |---|---:|---:|---:|
-| Light v1 | 75.18% | 0.7831 | 0.745 |
+| Light v1 (retired baseline) | 75.18% | 0.7831 | 0.745 |
 | MBARI | 80.70% | 0.8389 | 0.341 |
 | Whale-Mix | 80.54% | 0.8723 | 0.354 |
 
@@ -110,10 +110,10 @@ flowchart LR
   <img src="docs/readme/demo.jpg" alt="Figure 2. Interactive Whale Mix window on the home page" width="1012">
 </p>
 
-**Figure 3.** Desktop App at `/desktop`. The three v0.3.0 packages: Windows installer, universal macOS disk image, and Windows portable zip. Builds are unsigned.
+**Figure 3.** Desktop App at `/desktop`. The screenshot is the earlier 0.3.0 page. The current packages are Whale Mix 0.4.0 and include the Whale-Mix weights. Builds are unsigned.
 
 <p align="center">
-  <img src="docs/readme/desktop.jpg" alt="Figure 3. Desktop App downloads for Whale Mix 0.3.0" width="1012">
+  <img src="docs/readme/desktop.jpg" alt="Figure 3. Desktop App downloads for Whale Mix" width="1012">
 </p>
 
 **Figure 4.** How it Works. The recorded counts from the first six clips: 69 pictures, one scored higher for call, none reached 0.7.
@@ -130,17 +130,18 @@ flowchart LR
 
 ## Downloads
 
-Whale Mix 0.3.0, published on the [v0.3.0 GitHub Release](https://github.com/acheronx0577/whale-mix/releases/tag/v0.3.0). The builds are unsigned. The Windows installer does not need admin rights. On first launch, Windows SmartScreen or macOS Gatekeeper will ask once; the Desktop App page has the steps. The app opens at 1440 × 900, with a minimum size of 1200 × 760. macOS builds target macOS 12 or later and are universal (Apple Silicon and Intel).
+Whale Mix 0.4.0 is the Whale-Mix desktop build. The desktop workflow writes `whale-mix-engine` and `models/whale-mix` into the Windows zip, the Windows installer, and the macOS app before it packs them. Those three packages are not on a GitHub release until someone publishes the workflow artifacts as release `v0.4.0`. This change does not upload them.
 
-Sizes below are the published asset sizes on that release, rounded from the asset byte counts in decimal units (1 MB = 1,000,000 bytes, 1 KB = 1,000 bytes).
+The weight file is already published: [whalemix_fp32.onnx](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/whalemix_fp32.onnx) (73,183,775 bytes, SHA-256 `5898d6671e29a3d50c2e03c9664371a26e6f1e702ff77e440ba569becea1277b`) on [v1.0-whale-mix](https://github.com/acheronx0577/whale-mix/releases/tag/v1.0-whale-mix). Checksums are in [SHA256SUMS.txt](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/SHA256SUMS.txt).
 
-| Package | File | Size | Notes |
-|---|---|---|---|
-| Windows installer | [WhaleMix-0.3.0-windows-x64-setup.exe](https://github.com/acheronx0577/whale-mix/releases/download/v0.3.0/WhaleMix-0.3.0-windows-x64-setup.exe) | see release | Inno Setup, x64 |
-| Windows portable zip | [WhaleMix-0.3.0-windows-x64.zip](https://github.com/acheronx0577/whale-mix/releases/download/v0.3.0/WhaleMix-0.3.0-windows-x64.zip) | see release | Unzip and run `whale-mix.exe`. Qt DLLs and the CLI are in the folder. |
-| macOS disk image | [WhaleMix-0.3.0-macos.dmg](https://github.com/acheronx0577/whale-mix/releases/download/v0.3.0/WhaleMix-0.3.0-macos.dmg) | see release | Universal. Drag to Applications, then right-click and Open the first time. |
-| Windows GUI exe | [whale-mix.exe](https://github.com/acheronx0577/whale-mix/releases/download/v0.3.0/whale-mix.exe) | see release | The desktop app binary alone, as extracted from the zip. Needs the Qt DLLs beside it. |
-| Windows CLI exe | [whale-mix-cli.exe](https://github.com/acheronx0577/whale-mix/releases/download/v0.3.0/whale-mix-cli.exe) | see release | Headless export. No window. |
+The previous [v0.3.0](https://github.com/acheronx0577/whale-mix/releases/tag/v0.3.0) desktop packages are the Light-era build. They do not contain Whale-Mix. Do not use them as the current app.
+
+| Package | File | Where it is |
+|---|---|---|
+| Windows installer | `WhaleMix-0.4.0-windows-x64-setup.exe` | Publish from the desktop workflow onto release `v0.4.0` |
+| Windows portable zip | `WhaleMix-0.4.0-windows-x64.zip` | Same release. Contains `whale-mix-engine.exe` and `models/whale-mix/model.onnx` |
+| macOS disk image | `WhaleMix-0.4.0-macos.dmg` | Same release. The app bundle contains the engine and `models/whale-mix` |
+| Whale-Mix weights | [whalemix_fp32.onnx](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/whalemix_fp32.onnx) | Already on `v1.0-whale-mix` |
 
 The live download page is [`/desktop`](https://blue-whale-call-detection-under-oce.vercel.app/desktop).
 
@@ -186,7 +187,7 @@ git clone https://github.com/acheronx0577/whale-mix.git
 cd Blue-Whale-Call-Detection-Under-Ocean-Noise
 ```
 
-To run the packaged app, download a v0.3.0 build from the table above, or from [`/desktop`](https://blue-whale-call-detection-under-oce.vercel.app/desktop).
+To run the packaged app, use a Whale Mix 0.4.0 build from the table above once it is published, or the desktop page. The weights file on `v1.0-whale-mix` is already published.
 
 The Python mix, from the repo root, scores, sorts, and exports in one command. Blue A weights and Laya weights stay outside this repository, so `sort` and `run` need a local Laya checkpoint.
 

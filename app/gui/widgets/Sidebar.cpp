@@ -130,7 +130,7 @@ QSize Sidebar::sizeHint() const {
 }
 
 QRect Sidebar::pile_row_rect(int index) const {
-    // Unified light model: no Review pile, so Total moves up one row.
+    // Whale-Mix: no Review pile, so Total moves up one row.
     int start_y = 60;
     if (unified_ && index == 2) return QRect();
     if (index >= 0 && index <= 2) {
@@ -496,7 +496,7 @@ void Sidebar::paintEvent(QPaintEvent* /*event*/) {
         p.setFont(desc_font);
         p.setPen(theme::kSlate);
         const QString desc = QString("Northeast Pacific population. A 10s window is a Call when "
-                                     "WhaleMix Light is at least %1 confident; otherwise it is "
+                                     "Whale-Mix is at least %1 confident; otherwise it is "
                                      "Below threshold.").arg(display::percent(threshold_));
         QRect bound = p.boundingRect(QRect(24, y, 192, 200), Qt::TextWordWrap | Qt::AlignLeft, desc);
         p.drawText(bound, Qt::TextWordWrap | Qt::AlignLeft, desc);

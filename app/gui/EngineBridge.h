@@ -47,14 +47,14 @@ struct ModelStatus {
     QString bundle_dir;
     QString artifact_kind;
     QString reason;  // human-readable when unavailable
-    double blue_a_threshold = 0.897;  // bundle thresholds.blue_a (display only)
+    double blue_a_threshold = 0.378;  // bundle thresholds.blue_a (display only)
 };
 
 class EngineBridge : public QObject {
     Q_OBJECT
 public:
     struct Options {
-        QString bundle_dir;   // empty = discover (WHALEMIX_MODEL_BUNDLE, then <app>/models/acoustic-v1)
+        QString bundle_dir;   // empty = discover (WHALEMIX_MODEL_BUNDLE, then <app>/models/whale-mix)
         QString engine_path;  // empty = discover (WHALEMIX_ENGINE, then <app>/whale-mix-engine)
         QString runs_dir;     // empty = <AppLocalData>/runs
         bool allow_fixture_bundle = false;  // tests only

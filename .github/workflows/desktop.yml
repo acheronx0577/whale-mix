@@ -1,5 +1,8 @@
 name: desktop
 
+permissions:
+  contents: read
+
 on:
   push:
     paths:
@@ -56,21 +59,32 @@ jobs:
           New-Item -ItemType Directory -Force screenshots
           & build/windows-msvc/app/Release/whale-mix.exe --screenshot screenshots/shot-windows.png --open samples/blue_a_scores.csv --select sample-a-004
 
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.85.1'
+
+      - name: Build Whale-Mix engine
+        run: cargo build --release --manifest-path app/engine/Cargo.toml
+
       - name: Package Windows Zip and Installer
         run: |
           cmake --install build/windows-msvc --prefix dist/WhaleMix --config Release
           windeployqt --release --no-translations dist/WhaleMix/whale-mix.exe
           if (Test-Path dist/WhaleMix/include) { Remove-Item -Recurse -Force dist/WhaleMix/include }
           if (Test-Path dist/WhaleMix/lib) { Remove-Item -Recurse -Force dist/WhaleMix/lib }
+          Copy-Item app/engine/target/release/whale-mix-engine.exe dist/WhaleMix/whale-mix-engine.exe
+          python app/engine/scripts/fetch_whale_mix.py --dest dist/WhaleMix/models/whale-mix
+          if (-not (Test-Path dist/WhaleMix/models/whale-mix/model.onnx)) { throw "Whale-Mix weights missing from the package" }
           if (-not (Test-Path dist/WhaleMix/samples)) { Copy-Item -Recurse -Force samples dist/WhaleMix/samples }
-          Compress-Archive -Path dist/WhaleMix -DestinationPath dist/WhaleMix-0.3.0-windows-x64.zip
-          iscc /DAppVersion=0.3.0 packaging/whale-mix.iss
+          Compress-Archive -Path dist/WhaleMix -DestinationPath dist/WhaleMix-0.4.0-windows-x64.zip
+          iscc /DAppVersion=0.4.0 packaging/whale-mix.iss
 
       - name: Upload Windows Zip
         uses: actions/upload-artifact@v4
         with:
           name: whale-mix-windows-zip
-          path: dist/WhaleMix-0.3.0-windows-x64.zip
+          path: dist/WhaleMix-0.4.0-windows-x64.zip
           retention-days: 7
           if-no-files-found: error
 
@@ -78,7 +92,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: whale-mix-windows-setup
-          path: dist/WhaleMix-0.3.0-windows-x64-setup.exe
+          path: dist/WhaleMix-0.4.0-windows-x64-setup.exe
           retention-days: 7
           if-no-files-found: error
 
@@ -141,16 +155,28 @@ jobs:
           mkdir -p screenshots
           "build/macos/app/Whale Mix.app/Contents/MacOS/Whale Mix" --screenshot screenshots/shot-macos.png --open samples/blue_a_scores.csv --select sample-a-004
 
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.85.1'
+
+      - name: Build Whale-Mix engine
+        run: cargo build --release --manifest-path app/engine/Cargo.toml
+
       - name: Package DMG
         run: |
+          APP="build/macos/app/Whale Mix.app/Contents/MacOS"
+          cp app/engine/target/release/whale-mix-engine "$APP/whale-mix-engine"
+          python3 app/engine/scripts/fetch_whale_mix.py --dest "$APP/models/whale-mix"
+          test -s "$APP/models/whale-mix/model.onnx"
           chmod +x packaging/package-mac.sh
-          ./packaging/package-mac.sh build/macos dist 0.3.0
+          ./packaging/package-mac.sh build/macos dist 0.4.0
 
       - name: Upload macOS DMG
         uses: actions/upload-artifact@v4
         with:
           name: whale-mix-macos-dmg
-          path: dist/WhaleMix-0.3.0-macos.dmg
+          path: dist/WhaleMix-0.4.0-macos.dmg
           retention-days: 7
           if-no-files-found: error
 
@@ -355,7 +381,9 @@ jobs:
       - name: Verify All 3 Packages Exist and Non-Empty
         run: |
           ls -la dist/
-          test -s dist/WhaleMix-0.3.0-windows-x64.zip
-          test -s dist/WhaleMix-0.3.0-windows-x64-setup.exe
-          test -s dist/WhaleMix-0.3.0-macos.dmg
-          echo "All three required packages verified!"
+          test -s dist/WhaleMix-0.4.0-windows-x64.zip
+          test -s dist/WhaleMix-0.4.0-windows-x64-setup.exe
+          test -s dist/WhaleMix-0.4.0-macos.dmg
+          unzip -l dist/WhaleMix-0.4.0-windows-x64.zip | grep -q 'models/whale-mix/model.onnx'
+          unzip -l dist/WhaleMix-0.4.0-windows-x64.zip | grep -q 'whale-mix-engine.exe'
+          echo "All three required packages verified, with the Whale-Mix bundle in the Windows zip."
