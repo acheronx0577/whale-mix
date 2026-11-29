@@ -267,7 +267,9 @@ def main() -> int:
         torch_scores = []
         onnx_scores = []
         failures = []
-        for path in paths:
+        for i, path in enumerate(paths):
+            if i % 250 == 0:
+                print(f"{tag} reference {i}/{len(paths)}", flush=True)
             try:
                 batch, times = reference_windows(path, spec, device)
                 onnx_s = score_onnx(session, batch)
