@@ -68,8 +68,6 @@ jobs:
         run: cargo build --release --manifest-path app/engine/Cargo.toml
 
       - name: Package Windows Zip and Installer
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           cmake --install build/windows-msvc --prefix dist/WhaleMix --config Release
           windeployqt --release --no-translations dist/WhaleMix/whale-mix.exe
@@ -166,8 +164,6 @@ jobs:
         run: cargo build --release --manifest-path app/engine/Cargo.toml
 
       - name: Package DMG
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           APP="build/macos/app/Whale Mix.app/Contents/MacOS"
           cp app/engine/target/release/whale-mix-engine "$APP/whale-mix-engine"

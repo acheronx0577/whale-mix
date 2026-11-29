@@ -2,7 +2,7 @@
 """Install the Whale-Mix bundle the desktop worker runs.
 
 The worker never downloads weights. This script fetches ``whalemix_fp32.onnx`` from the
-private GitHub release ``v1.0-whale-mix``, checks the size and SHA-256 published in
+public GitHub release ``v1.0-whale-mix``, checks the size and SHA-256 published in
 ``SHA256SUMS.txt``, and writes ``model.onnx`` plus ``bundle.json``.
 
 Preprocessing is the training contract (``whalemix_training.preprocess.PreprocessingSpec``)
@@ -10,7 +10,7 @@ with the 0–200 Hz crop Whale-Mix was trained on, then ``(x + 11) / 2.7`` as
 ``global_standardize`` mean -11, std 2.7. The +7.5 s label offset is a training shift
 and is not part of inference. The decision threshold is 0.378.
 
-Requires ``gh`` authenticated for this private repository.
+The download uses the public release URL. No GitHub token is required.
 """
 
 from __future__ import annotations
@@ -19,13 +19,14 @@ import argparse
 import hashlib
 import json
 import shutil
-import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 RELEASE = "v1.0-whale-mix"
 REPO = "acheronx0577/whale-mix"
 ASSET = "whalemix_fp32.onnx"
+RELEASE_BASE = f"https://github.com/{REPO}/releases/download/{RELEASE}"
 ONNX_SHA256 = "5898d6671e29a3d50c2e03c9664371a26e6f1e702ff77e440ba569becea1277b"
 ONNX_SIZE = 73_183_775
 CHECKPOINT_SHA256 = "106b3567e974f673fee0d351c75d07604ec97b8aa44bd626b6460f829c804602"
@@ -149,26 +150,24 @@ def parse_sums(text: str) -> dict[str, str]:
     return found
 
 
+def download_file(url: str, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".partial")
+    request = urllib.request.Request(url, headers={"User-Agent": "whale-mix-fetch"})
+    try:
+        with urllib.request.urlopen(request) as response, tmp.open("wb") as handle:
+            shutil.copyfileobj(response, handle)
+    except Exception as exc:
+        tmp.unlink(missing_ok=True)
+        raise SystemExit(f"download failed for {url}: {exc}") from exc
+    tmp.replace(dest)
+
+
 def download_release(dest: Path) -> None:
+    """Fetch the public release assets. No token."""
     dest.mkdir(parents=True, exist_ok=True)
-    if shutil.which("gh") is None:
-        raise SystemExit("gh is required to download the private v1.0-whale-mix release")
-    cmd = [
-        "gh",
-        "release",
-        "download",
-        RELEASE,
-        "--repo",
-        REPO,
-        "--pattern",
-        ASSET,
-        "--pattern",
-        "SHA256SUMS.txt",
-        "--dir",
-        str(dest),
-        "--clobber",
-    ]
-    subprocess.run(cmd, check=True)
+    download_file(f"{RELEASE_BASE}/SHA256SUMS.txt", dest / "SHA256SUMS.txt")
+    download_file(f"{RELEASE_BASE}/{ASSET}", dest / ASSET)
 
 
 def verify_onnx(path: Path, sums_text: str | None) -> str:

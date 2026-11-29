@@ -30,7 +30,7 @@ Light v1 is retired. The app does not look in `models/acoustic-v1/` and does not
 
 ## Install
 
-From the repo root, with `gh` authenticated for this private repository:
+From the repo root. The script uses the public release URL and does not need a token:
 
 ```sh
 python app/engine/scripts/fetch_whale_mix.py
