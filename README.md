@@ -2,26 +2,26 @@
 
 # Whale Mix
 
-**Find the call under the noise.** Whale Mix is a desktop app, and an independent student project, for blue whale call detection under ocean noise. It reads MBARI Blue A scores for 25-second pictures, takes Laya's one-pass second opinion, and sorts each row into `call`, `not-call`, or `review`.
+**Find the call under the noise.** Whale Mix is a desktop app, and an independent student project, for blue whale call detection under ocean noise. The packaged app runs the Whale-Mix detector. A separate Python mix can also read MBARI Blue A scores, take Laya's one-pass second opinion, and sort each row into `call`, `not-call`, or `review`.
 
 It is not an official MBARI project or endorsement.
 
-[Live site](https://blue-whale-call-detection-under-oce.vercel.app) · [Source](https://github.com/acheronx0577/whale-mix) · [Desktop App](https://blue-whale-call-detection-under-oce.vercel.app/desktop)
+[Live site](https://whalemix.vercel.app) · [Source](https://github.com/acheronx0577/whale-mix) · [Desktop App](https://whalemix.vercel.app/desktop)
 
 <img src="docs/readme/badge-live.svg" alt="Live: Whale Mix site"> <img src="docs/readme/badge-release.svg" alt="Release: v0.4.0"> <img src="docs/readme/badge-desktop.svg" alt="Desktop: C++20 / Qt 6"> <img src="docs/readme/badge-next.svg" alt="Site: Next.js 16">
 
 ## What's new
 
-The README on `main` still opens as a lab note: the question, the mix rule, the Python commands, and the 2026-10-13 score record. Since then the project has shipped a public site and a packaged desktop app, all present on `main`:
+Whale Mix 0.4.0 is on GitHub, and the live site is at [whalemix.vercel.app](https://whalemix.vercel.app). The detector in the packaged app is Whale-Mix.
 
-- **Site.** A Next.js 16 marketing site at [blue-whale-call-detection-under-oce.vercel.app](https://blue-whale-call-detection-under-oce.vercel.app), with an interactive Whale Mix window on Home, pages for How it Works, About the Project, Data & Credits, Notes, and Get the Code, and a right-edge badge that links to this repository.
-- **Desktop App page.** [`/desktop`](https://blue-whale-call-detection-under-oce.vercel.app/desktop) lists the Whale Mix 0.4.0 packages. Those packages include the Whale-Mix weights. The page also links the weight file that is already on release `v1.0-whale-mix`.
+- **Site.** A Next.js 16 marketing site at [whalemix.vercel.app](https://whalemix.vercel.app), with an interactive Whale Mix window on Home, pages for How it Works, About the Project, Data & Credits, Notes, Privacy, and Get the Code, and a right-edge badge that links to this repository.
+- **Desktop App page.** [`/desktop`](https://whalemix.vercel.app/desktop) lists the Whale Mix 0.4.0 packages. Those packages include the Whale-Mix weights. The page also links the weight file that is already on release `v1.0-whale-mix`.
 - **C++ desktop app, v0.4.0.** Whale Mix is a C++20 / Qt 6 app. The desktop workflow builds a Windows installer, a portable zip, and a universal macOS disk image, and puts `whale-mix-engine` plus `models/whale-mix` next to the app. The builds are unsigned. Light v1 is not included.
 - **Headless CLI.** `whale-mix-cli --scores path/to/candidate-scores.csv --out out/mix` writes the same export without a window.
 
 ## Whale-Mix detector
 
-Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, trained on 2015-2026 data and distilled from MBARI soft scores. It is separate from the Blue A + Laya mix rule below. The desktop inference worker runs Whale-Mix, not Light v1. Weights stay out of Git. From the repo root, `python app/engine/scripts/fetch_whale_mix.py` checks `whalemix_fp32.onnx` against the `v1.0-whale-mix` release SHA-256 and writes `models/whale-mix/`. The app reads that directory, or `WHALEMIX_MODEL_BUNDLE`. See `docs/local-model-wiring.md`.
+Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, trained on 1,138 files and 17.09 million training windows across 2015–2026, and distilled from MBARI soft scores. It is separate from the Blue A + Laya mix rule below. The desktop inference worker runs Whale-Mix, not Light v1. Weights stay out of Git. From the repo root, `python app/engine/scripts/fetch_whale_mix.py` checks `whalemix_fp32.onnx` against the `v1.0-whale-mix` release SHA-256 and writes `models/whale-mix/`. The app reads that directory, or `WHALEMIX_MODEL_BUNDLE`. See `docs/local-model-wiring.md`.
 
 ![Whale-Mix sealed-test summary](docs/readme/whalemix-summary.png)
 
@@ -110,7 +110,7 @@ flowchart LR
   <img src="docs/readme/demo.jpg" alt="Figure 2. Interactive Whale Mix window on the home page" width="1012">
 </p>
 
-**Figure 3.** Desktop App at `/desktop`. The screenshot is the earlier 0.3.0 page. The current packages are Whale Mix 0.4.0 and include the Whale-Mix weights. Builds are unsigned.
+**Figure 3.** Desktop App at [`/desktop`](https://whalemix.vercel.app/desktop). This is the live 0.4.0 page. The packages include the Whale-Mix weights. Builds are unsigned.
 
 <p align="center">
   <img src="docs/readme/desktop.jpg" alt="Figure 3. Desktop App downloads for Whale Mix" width="1012">
@@ -130,20 +130,20 @@ flowchart LR
 
 ## Downloads
 
-Whale Mix 0.4.0 is the Whale-Mix desktop build. The desktop workflow writes `whale-mix-engine` and `models/whale-mix` into the Windows zip, the Windows installer, and the macOS app before it packs them. Those three packages are not on a GitHub release until someone publishes the workflow artifacts as release `v0.4.0`. This change does not upload them.
+Whale Mix 0.4.0 is the current Whale-Mix desktop build. It was published on [v0.4.0](https://github.com/acheronx0577/whale-mix/releases/tag/v0.4.0) on 28 November 2026 (America/Los_Angeles). The desktop workflow writes `whale-mix-engine` and `models/whale-mix` into the Windows zip, the Windows installer, and the macOS app before it packs them. The builds are unsigned.
 
-The weight file is already published: [whalemix_fp32.onnx](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/whalemix_fp32.onnx) (73,183,775 bytes, SHA-256 `5898d6671e29a3d50c2e03c9664371a26e6f1e702ff77e440ba569becea1277b`) on [v1.0-whale-mix](https://github.com/acheronx0577/whale-mix/releases/tag/v1.0-whale-mix). Checksums are in [SHA256SUMS.txt](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/SHA256SUMS.txt).
+The weight file is also published on its own: [whalemix_fp32.onnx](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/whalemix_fp32.onnx) (73,183,775 bytes, SHA-256 `5898d6671e29a3d50c2e03c9664371a26e6f1e702ff77e440ba569becea1277b`) on [v1.0-whale-mix](https://github.com/acheronx0577/whale-mix/releases/tag/v1.0-whale-mix). Checksums are in [SHA256SUMS.txt](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/SHA256SUMS.txt).
 
 The previous [v0.3.0](https://github.com/acheronx0577/whale-mix/releases/tag/v0.3.0) desktop packages are the Light-era build. They do not contain Whale-Mix. Do not use them as the current app.
 
-| Package | File | Where it is |
+| Package | File | Link |
 |---|---|---|
-| Windows installer | `WhaleMix-0.4.0-windows-x64-setup.exe` | Publish from the desktop workflow onto release `v0.4.0` |
-| Windows portable zip | `WhaleMix-0.4.0-windows-x64.zip` | Same release. Contains `whale-mix-engine.exe` and `models/whale-mix/model.onnx` |
-| macOS disk image | `WhaleMix-0.4.0-macos.dmg` | Same release. The app bundle contains the engine and `models/whale-mix` |
-| Whale-Mix weights | [whalemix_fp32.onnx](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/whalemix_fp32.onnx) | Already on `v1.0-whale-mix` |
+| Windows installer | `WhaleMix-0.4.0-windows-x64-setup.exe` | [Download](https://github.com/acheronx0577/whale-mix/releases/download/v0.4.0/WhaleMix-0.4.0-windows-x64-setup.exe) |
+| Windows portable zip | `WhaleMix-0.4.0-windows-x64.zip` | [Download](https://github.com/acheronx0577/whale-mix/releases/download/v0.4.0/WhaleMix-0.4.0-windows-x64.zip). Contains `whale-mix-engine.exe` and `models/whale-mix/model.onnx` |
+| macOS disk image | `WhaleMix-0.4.0-macos.dmg` | [Download](https://github.com/acheronx0577/whale-mix/releases/download/v0.4.0/WhaleMix-0.4.0-macos.dmg). The app bundle contains the engine and `models/whale-mix` |
+| Whale-Mix weights | [whalemix_fp32.onnx](https://github.com/acheronx0577/whale-mix/releases/download/v1.0-whale-mix/whalemix_fp32.onnx) | Already on [`v1.0-whale-mix`](https://github.com/acheronx0577/whale-mix/releases/tag/v1.0-whale-mix) |
 
-The live download page is [`/desktop`](https://blue-whale-call-detection-under-oce.vercel.app/desktop).
+The live download page is [`/desktop`](https://whalemix.vercel.app/desktop).
 
 ## Results
 
@@ -173,21 +173,21 @@ MBARI's published blueA validation F1 is 0.9454 for candidate pictures. That num
 | Desktop app | C++20, Qt 6 (6.8.3 in CI; CMake requires 6.5+), CMake 3.25; optimized zero-allocation table scroll, D3D GPU texture blitting, O(1) font cache |
 | Headless CLI | `whale-mix-cli`, same mix and export rules as the window |
 | Python pipeline | `python -m whale_mix` (stdlib for the mix; the `laya` package for the check; OpenCV, NumPy, and TensorFlow for `score --image`) |
-| Site | Next.js 16.3.6 (Turbopack), React 19.2.8, GSAP 3.15.0, Lenis 1.3.8, three.js 0.186.0, @unlocalhosted/dither-icons 0.2.5 |
-| Web Quality & SEO | Lighthouse 100/100 Accessibility, 100/100 Best Practices, 100/100 SEO, 97/100 Desktop Performance; dynamic `sitemap.xml`, `robots.txt`, Schema.org JSON-LD structured data |
+| Site | Next.js 16.4.6 (Turbopack), React 19.2.8, GSAP 3.15.1, Lenis 1.3.8, three.js 0.186.1, @unlocalhosted/dither-icons 0.2.6 |
+| Web Quality & SEO | Dynamic `sitemap.xml`, `robots.txt`, and Schema.org JSON-LD structured data on the live site |
 | Favicon Suite | Google Search-compliant 48×48 PNG, multi-resolution 16/32/48 ICO, 180×180 Apple Touch Icon, 192/512 PWA icons |
 | Fonts | Google Sans Flex and Google Sans Code (OFL 1.1) |
 | Packaging | Inno Setup (Windows), universal macOS .dmg (arm64 and x86_64) |
-| Quality | `unittest` for the Python mix, CTest / GoogleTest / Qt Test for the desktop app (0.10s GUI test runtime, 0.59s total suite), GitHub Actions `desktop` workflow |
+| Quality | `unittest` for the Python mix, CTest / GoogleTest / Qt Test for the desktop app, GitHub Actions `desktop` workflow |
 
 ## Quick start
 
 ```sh
 git clone https://github.com/acheronx0577/whale-mix.git
-cd Blue-Whale-Call-Detection-Under-Ocean-Noise
+cd whale-mix
 ```
 
-To run the packaged app, use a Whale Mix 0.4.0 build from the table above once it is published, or the desktop page. The weights file on `v1.0-whale-mix` is already published.
+To run the packaged app, download a Whale Mix 0.4.0 build from the table above, or from the [desktop page](https://whalemix.vercel.app/desktop). The weights file on `v1.0-whale-mix` is already published.
 
 The Python mix, from the repo root, scores, sorts, and exports in one command. Blue A weights and Laya weights stay outside this repository, so `sort` and `run` need a local Laya checkpoint.
 
@@ -195,7 +195,7 @@ The Python mix, from the repo root, scores, sorts, and exports in one command. B
 python -m whale_mix run --scores path/to/candidate-scores.csv --out out/mix
 ```
 
-To run the site locally, `cd site`, then `npm install` and `npm run dev`. Open [http://localhost:3000](http://localhost:3000).
+The marketing site is at [whalemix.vercel.app](https://whalemix.vercel.app). Its source is not in this repository.
 
 <details>
 <summary>CLI usage, tests, data, and environment</summary>
@@ -255,4 +255,4 @@ An independent student project. Not an official MBARI project or endorsement.
 
 Sources: [Pacific Sound quickstart](https://docs.mbari.org/pacific-sound/quickstart/), [data registry](https://registry.opendata.aws/pacific-sound/), [Blue A model page](https://docs.mbari.org/pacific-sound/models/), [Laya checkpoint](https://huggingface.co/convaiinnovations/laya).
 
-Inquiries go through [Get the Code](https://blue-whale-call-detection-under-oce.vercel.app/contact) or the GitHub repository.
+Inquiries go through [Get the Code](https://whalemix.vercel.app/contact) or the GitHub repository.
