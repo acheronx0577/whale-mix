@@ -14,7 +14,7 @@ It is not an official MBARI project or endorsement.
 
 Whale Mix 0.4.0 is on GitHub, and the live site is at [whalemix.vercel.app](https://whalemix.vercel.app). The detector in the packaged app is Whale-Mix.
 
-- **Site.** A Next.js 16 marketing site at [whalemix.vercel.app](https://whalemix.vercel.app), with an interactive Whale Mix window on Home, pages for How it Works, About the Project, Data & Credits, Notes, Privacy, and Get the Code, and a right-edge badge that links to this repository.
+- **Site.** A Next.js 16 marketing site at [whalemix.vercel.app](https://whalemix.vercel.app), with an interactive Whale Mix window on Home, pages for [How it Works](https://whalemix.vercel.app/research), [About the Project](https://whalemix.vercel.app/firm), [Data & Credits](https://whalemix.vercel.app/partnerships), [Notes](https://whalemix.vercel.app/journal), [Privacy](https://whalemix.vercel.app/privacy), and [Get the Code](https://whalemix.vercel.app/contact), and a right-edge badge that links to this repository.
 - **Desktop App page.** [`/desktop`](https://whalemix.vercel.app/desktop) lists the Whale Mix 0.4.0 packages. Those packages include the Whale-Mix weights. The page also links the weight file that is already on release `v1.0-whale-mix`.
 - **C++ desktop app, v0.4.0.** Whale Mix is a C++20 / Qt 6 app. The desktop workflow builds a Windows installer, a portable zip, and a universal macOS disk image, and puts `whale-mix-engine` plus `models/whale-mix` next to the app. The builds are unsigned. Light v1 is not included.
 - **Headless CLI.** `whale-mix-cli --scores path/to/candidate-scores.csv --out out/mix` writes the same export without a window.
@@ -104,10 +104,10 @@ flowchart LR
   <img src="docs/readme/home.jpg" alt="Figure 1. Whale Mix home page, Find the call under the noise" width="1012">
 </p>
 
-**Figure 2.** The interactive app demo on Home. Open a Blue A score CSV, inspect a window, and export the piles. This is the site demo, not a results chart.
+**Figure 2.** The interactive Whale-Mix demo on Home. It scores a compact sample of local WAV files and lets you inspect a window. This is the site demo, not a results chart.
 
 <p align="center">
-  <img src="docs/readme/demo.jpg" alt="Figure 2. Interactive Whale Mix window on the home page" width="1012">
+  <img src="docs/readme/demo.jpg" alt="Figure 2. Interactive Whale-Mix demo on the home page, scoring sample WAV files" width="1012">
 </p>
 
 **Figure 3.** Desktop App at [`/desktop`](https://whalemix.vercel.app/desktop). This is the live 0.4.0 page. The packages include the Whale-Mix weights. Builds are unsigned.
@@ -116,10 +116,10 @@ flowchart LR
   <img src="docs/readme/desktop.jpg" alt="Figure 3. Desktop App downloads for Whale Mix" width="1012">
 </p>
 
-**Figure 4.** How it Works. The recorded counts from the first six clips: 69 pictures, one scored higher for call, none reached 0.7.
+**Figure 4.** How it Works at [`/research`](https://whalemix.vercel.app/research). Whale-Mix was trained on 1,138 files and 17.09 million windows from 2015–2026. Sealed-test recall is 75.5%, at about 260× real time.
 
 <p align="center">
-  <img src="docs/readme/method.jpg" alt="Figure 4. How it Works, with the recorded clip and picture counts" width="1012">
+  <img src="docs/readme/method.jpg" alt="Figure 4. How it Works: Whale-Mix training size, sealed-test recall, and real-time factor" width="1012">
 </p>
 
 **Figure 5.** Home on a phone.
