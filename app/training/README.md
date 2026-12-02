@@ -7,10 +7,9 @@ See release `v1.0-whale-mix`.
 ## Whale-Mix
 
 Whale-Mix is the ConvNeXt + BiGRU detector in `whale_mix/`, distilled from MBARI soft scores and
-trained on 2015-2026 data (1,138 files, 17.09 M training windows). That is a subset of the growing
-Pacific Sound 2 kHz archive, which gains a new day of audio each day. As of Nov 30, 2026 the archive
+trained on about 36 million 10-second windows, including the noise-filtering data. The Pacific Sound 2 kHz archive
+gains a new day of audio each day. As of Nov 30, 2026 the archive
 held 3,817 daily files, about 91,600 hours, or about 33 million 10-second windows.
-Including the noise-filtering data, Whale-Mix was trained on about 36 million 10-second windows in all.
 If I want to, I can train Whale-Mix on up to 40 million 10-second windows as the archive grows.
 Refresh the dated count with `python app/training/whale_mix/count_pacific_sound.py`.
 It is not the EfficientNet package below.
