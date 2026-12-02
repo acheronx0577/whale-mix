@@ -21,7 +21,7 @@ Whale Mix 0.4.0 is on GitHub, and the live site is at [whalemix.vercel.app](http
 
 ## Whale-Mix detector
 
-Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, trained on 1,138 files and 17.09 million training windows across 2015–2026, and distilled from MBARI soft scores. It is separate from the Blue A + Laya mix rule below. The desktop inference worker runs Whale-Mix, not Light v1. Weights stay out of Git. From the repo root, `python app/engine/scripts/fetch_whale_mix.py` checks `whalemix_fp32.onnx` against the `v1.0-whale-mix` release SHA-256 and writes `models/whale-mix/`. The app reads that directory, or `WHALEMIX_MODEL_BUNDLE`. See `docs/local-model-wiring.md`.
+Whale-Mix is a ConvNeXt + BiGRU detector for blue whale A calls, distilled from MBARI soft scores. Twelve years of the deep Pacific and counting: MBARI adds a new day of audio every day. As of Nov 30, 2026 that's 3,817 days, about 91,600 hours, roughly 66 million windows at Whale-Mix's 5-second step, and growing. Whale-Mix learned from 17.09 million of them, drawn from 1,138 days across every year. It is separate from the Blue A + Laya mix rule below. The desktop inference worker runs Whale-Mix, not Light v1. Weights stay out of Git. From the repo root, `python app/engine/scripts/fetch_whale_mix.py` checks `whalemix_fp32.onnx` against the `v1.0-whale-mix` release SHA-256 and writes `models/whale-mix/`. The app reads that directory, or `WHALEMIX_MODEL_BUNDLE`. See `docs/local-model-wiring.md`. Refresh the dated archive count from the public `s3://pacific-sound-2khz` bucket with `python app/training/whale_mix/count_pacific_sound.py`.
 
 ![Whale-Mix sealed-test summary](docs/readme/whalemix-summary.png)
 
