@@ -7,8 +7,7 @@ audio is queued. It never trains and never downloads weights. Install the weight
 
 ## Whale-Mix
 
-Whale-Mix is the detector this worker runs: ConvNeXt + BiGRU, 18.27M parameters, trained on
-1,138 files and 17.09 million training windows across 2015–2026, and distilled from MBARI soft scores. The deployment file is fp32 ONNX,
+Whale-Mix is the detector this worker runs: ConvNeXt + BiGRU, 18.27M parameters, trained on about 36 million 10-second windows, including the noise-filtering data, and distilled from MBARI soft scores. The Pacific Sound 2 kHz archive gains a new day of audio each day. As of Nov 30, 2026 the archive held 3,817 daily files, about 91,600 hours, or about 33 million 10-second windows. If I want to, I can train Whale-Mix on up to 40 million 10-second windows as the archive grows. The deployment file is fp32 ONNX,
 73,183,775 bytes, SHA-256 `5898d6671e29a3d50c2e03c9664371a26e6f1e702ff77e440ba569becea1277b`.
 It is not in Git. Output is one Blue A probability.
 
