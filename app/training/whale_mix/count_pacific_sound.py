@@ -2,8 +2,8 @@
 """Print the current size of the public Pacific Sound 2 kHz archive.
 
 Lists .wav keys under s3://pacific-sound-2khz over HTTPS with no AWS credentials
-(the same unsigned listing as download_mars_year.py). Hour and window figures
-assume each daily file is 24 hours; they are rounded estimates for README use,
+(the same unsigned listing as download_mars_year.py). Hour and 10-second window figures assume each daily file is 24 hours
+(n x 8,640 non-overlapping 10-second windows); they are rounded estimates for README use,
 not a sample-accurate inventory.
 
 Example:
@@ -59,15 +59,16 @@ def main() -> int:
 
     n = len(keys)
     hours = n * 24
-    hop10 = hours * 3600 / 10
-    hop5 = hours * 3600 / 5
+    windows_10s = n * 8640  # 24 h * 3600 s / 10 s, non-overlapping
     print()
     print(f"files: {n:,} daily WAVs")
     print(f"first: {keys[0] if keys else '-'}")
     print(f"last:  {keys[-1] if keys else '-'}")
     print(f"hours (n x 24): {hours:,}  (~{round(hours, -2):,} for prose)")
-    print(f"non-overlapping 10 s windows: {hop10:,.0f}  (~{hop10/1e6:.1f} million)")
-    print(f"5 s step windows: {hop5:,.0f}  (~{hop5/1e6:.0f} million)")
+    print(
+        f"non-overlapping 10 s windows (n x 8,640): {windows_10s:,}  "
+        f"(~{windows_10s/1e6:.0f} million for prose)"
+    )
     return 0
 
 
